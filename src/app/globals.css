@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --color-bg: #f4f1ec;
+  --color-surface: #ffffff;
+  --color-primary: #ff8a5b;
+  --color-primary-dark: #e8703f;
+  --color-text: #2b2622;
+  --color-text-muted: #8a8078;
+  --radius-clay: 24px;
+  --shadow-clay: 8px 8px 20px rgba(0,0,0,0.06), -6px -6px 16px rgba(255,255,255,0.7);
+  --shadow-clay-inset: inset 4px 4px 10px rgba(0,0,0,0.04), inset -4px -4px 10px rgba(255,255,255,0.6);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.clay-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--shadow-clay);
+}
+
+.clay-button {
+  background: var(--color-primary);
+  border-radius: 999px;
+  box-shadow: 6px 6px 14px rgba(255,138,91,0.35), -4px -4px 10px rgba(255,255,255,0.5);
+  transition: all 0.15s ease;
+}
+
+.clay-button:active {
+  box-shadow: var(--shadow-clay-inset);
+  transform: scale(0.98);
 }
