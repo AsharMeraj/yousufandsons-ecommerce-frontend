@@ -49,3 +49,16 @@ export interface Order {
   totalAmount: string;
   createdAt: string;
 }
+
+export interface OrderItem {
+  id: string;
+  orderId: string;
+  productId: string | null;
+  productName: string;
+  quantity: number;
+  unitPrice: string;
+}
+
+export interface OrderWithItems extends Order {
+  items?: OrderItem[];
+}

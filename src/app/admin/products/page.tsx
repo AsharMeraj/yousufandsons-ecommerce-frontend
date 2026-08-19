@@ -7,6 +7,7 @@ import { Product, Category } from '@/lib/types';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import Modal from '../Modal';
 import ProductForm from '../ProductForm';
+import ConfirmDialog from '../ConfirmDialog';
 
 export default function AdminProductsPage() {
   const { token } = useAdminAuth();
@@ -15,6 +16,7 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   function loadProducts() {
     api.getProducts().then(setProducts).finally(() => setLoading(false));
@@ -40,11 +42,15 @@ export default function AdminProductsPage() {
     loadProducts();
   }
 
-  async function handleDelete(id: string) {
-    if (!token) return;
-    if (!confirm('Deactivate this product?')) return;
-    await api.deleteProduct(id, token);
-    setProducts((prev) => prev.filter((p) => p.id !== id));
+  function requestDelete(id: string) {
+    setDeleteTargetId(id);
+  }
+
+  async function confirmDelete() {
+    if (!token || !deleteTargetId) return;
+    await api.deleteProduct(deleteTargetId, token);
+    setProducts((prev) => prev.filter((p) => p.id !== deleteTargetId));
+    setDeleteTargetId(null);
   }
 
   if (!token) return null;
@@ -95,7 +101,7 @@ export default function AdminProductsPage() {
                 <Pencil size={14} style={{ color: 'var(--color-primary)' }} />
               </button>
               <button
-                onClick={() => handleDelete(product.id)}
+                onClick={() => requestDelete(product.id)}
                 className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
                 style={{ background: '#fbe4e4' }}
               >
@@ -105,6 +111,14 @@ export default function AdminProductsPage() {
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!deleteTargetId}
+        title="Deactivate product?"
+        message="This product will be hidden from the storefront. This can be reversed later if needed."
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTargetId(null)}
+      />
 
       <Modal
         open={modalOpen}

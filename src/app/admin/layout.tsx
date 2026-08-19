@@ -26,11 +26,13 @@ function ProtectedAdminShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!token) return null; // useAdminAuth already redirects
+  if (!token) return null;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-8 grid sm:grid-cols-[200px_1fr] gap-8">
-      <AdminSidebar />
+    <div className="max-w-6xl mx-auto px-6 py-8 grid sm:grid-cols-[200px_1fr] gap-8 items-start">
+      <div className="sm:sticky sm:top-24">
+        <AdminSidebar />
+      </div>
       <div>{children}</div>
     </div>
   );

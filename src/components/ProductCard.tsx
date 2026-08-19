@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { useCartStore } from '@/store/cartStore';
+import toast from 'react-hot-toast';
 
 export default function ProductCard({ product }: { product: Product }) {
     const addItem = useCartStore((state) => state.addItem);
@@ -40,7 +41,10 @@ export default function ProductCard({ product }: { product: Product }) {
                     Rs. {product.price}
                 </span>
                 <button
-                    onClick={() => addItem(product)}
+                    onClick={() => {
+                        addItem(product);
+                        toast.success(`${product.name} added to cart`);
+                    }}
                     disabled={product.stock === 0}
                     className="clay-button px-3 sm:px-4 py-2 text-xs sm:text-sm text-white font-medium disabled:opacity-40 cursor-pointer whitespace-nowrap flex-shrink-0"
                 >

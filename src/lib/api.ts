@@ -11,6 +11,7 @@ async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
 
   if (!res.ok) {
     const errorBody = await res.json().catch(() => ({}));
+    console.log('API Error:', errorBody); // ADD THIS LINE
     throw new Error(errorBody.error || `Request failed: ${res.status}`);
   }
 
@@ -28,7 +29,7 @@ export const api = {
     }),
   getOrder: (id: string, phone: string) =>
     apiFetch(`/orders/${id}?phone=${encodeURIComponent(phone)}`),
-  
+
   createProduct: (data: any, token: string) =>
     apiFetch('/products', {
       method: 'POST',
@@ -83,6 +84,12 @@ export const api = {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}` },
       body: JSON.stringify({ status }),
+    }),
+
+  deleteCategory: (id: string, token: string) =>
+    apiFetch(`/categories/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
     }),
 };
 

@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import { Product } from '@/lib/types';
 import { useCartStore } from '@/store/cartStore';
+import toast from 'react-hot-toast';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -96,8 +97,11 @@ export default function ProductDetailPage() {
               </div>
 
               <button
-                onClick={() => addItem(product, quantity)}
-                className="clay-button px-8 py-3 text-white font-medium cursor-pointer"
+                onClick={() => {
+                  addItem(product, quantity);
+                  toast.success(`${quantity} × ${product.name} added to cart`);
+                }}
+                className="clay-button px-8 py-3 text-white font-medium"
               >
                 Add to Cart
               </button>

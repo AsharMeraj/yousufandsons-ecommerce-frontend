@@ -56,6 +56,8 @@ export default function ProductForm({
       ...form,
       stock: Number(form.stock),
       categoryId: form.categoryId || undefined,
+      imageUrl: form.imageUrl || undefined,
+      description: form.description || undefined,
     };
 
     try {

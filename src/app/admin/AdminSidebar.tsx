@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { useRouter } from 'next/navigation';
-import { LayoutGrid, Package, Tags, LogOut } from 'lucide-react';
+import { LayoutGrid, Package, Tags, LogOut, ShoppingBag } from 'lucide-react';
 
 const links = [
   { href: '/admin', label: 'Overview', icon: LayoutGrid },
   { href: '/admin/products', label: 'Products', icon: Package },
   { href: '/admin/categories', label: 'Categories', icon: Tags },
+  { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
 ];
 
 export default function AdminSidebar() {

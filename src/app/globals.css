@@ -6,6 +6,7 @@
   --color-bg: #f4f1ec;
   --color-surface: #ffffff;
   --color-primary: #ff8a5b;
+  --color-primary-rgb: 255, 138, 91;
   --color-primary-dark: #e8703f;
   --color-text: #2b2622;
   --color-text-muted: #8a8078;
@@ -48,4 +49,37 @@ body {
 .clay-button:active {
   box-shadow: var(--shadow-clay-inset);
   transform: scale(0.98);
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-primary-rgb), 0.45);
+  border-radius: 999px;
+  min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-primary-rgb));
+}
+
+@keyframes badge-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: badge-pop 0.3s ease-out;
 }
